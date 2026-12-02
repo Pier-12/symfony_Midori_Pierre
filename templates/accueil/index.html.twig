@@ -1,0 +1,51 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Billetterie{% endblock %}
+
+{% block body %}
+
+    <h1>Événements à venir</h1>
+
+    {# Filtre par catégorie #}
+    <form method="get" action="{{ path('app_accueil') }}">
+        <label for="categorie">Filtrer par catégorie :</label>
+
+        <select name="categorie" id="categorie">
+            <option value="">Toutes les catégories</option>
+
+            {% for categorie in categories %}
+                <option
+                    value="{{ categorie.id }}"
+                    {% if categorieSelectionnee and categorieSelectionnee.id == categorie.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ categorie.nom }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filtrer</button>
+    </form>
+
+    {# Liste des événements #}
+    {% for evenement in evenements %}
+        <article>
+            <h2>{{ evenement.titre }}</h2>
+
+            <p>{{ evenement.description }}</p>
+            <p>Date : {{ evenement.dateEvenement|date('d/m/Y à H:i') }}</p>
+            <p>Lieu : {{ evenement.lieu }}</p>
+            <p>Prix : {{ evenement.prix }} €</p>
+            <p>Catégorie : {{ evenement.categorie.nom }}</p>
+
+            {% if evenement.affiche %}
+                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="Affiche de {{ evenement.titre }}">
+            {% endif %}
+        </article>
+    {% else %}
+        <p>Aucun événement à venir pour le moment.</p>
+    {% endfor %}
+
+{% endblock %}
