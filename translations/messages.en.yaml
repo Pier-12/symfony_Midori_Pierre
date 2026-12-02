@@ -1,0 +1,6 @@
+navbar:
+  accueil: "Home"
+  evenements: "Events"
+  connexion: "Login"
+  inscription: "Register"
+  deconnexion: "Logout"

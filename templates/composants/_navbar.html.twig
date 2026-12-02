@@ -1,5 +1,12 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container">
-        <a class="navbar-brand" href="#">Billeterie</a>
+<nav>
+    <div>
+        <a href="#">{{ 'navbar.accueil'|trans }}</a>
+        <a href="#">{{ 'navbar.evenements'|trans }}</a>
+        <a href="#">{{ 'navbar.connexion'|trans }}</a>
+        <a href="#">{{ 'navbar.inscription'|trans }}</a>
+        <a href="#">{{ 'navbar.deconnexion'|trans }}</a>
+
+        <a href="{{ path('app_change_langue', {_locale: 'fr'}) }}">FR</a>
+        <a href="{{ path('app_change_langue', {_locale: 'en'}) }}">EN</a>
     </div>
 </nav>

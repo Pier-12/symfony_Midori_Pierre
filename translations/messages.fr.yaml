@@ -1,0 +1,6 @@
+navbar:
+  accueil: "Accueil"
+  evenements: "Événements"
+  connexion: "Connexion"
+  inscription: "Inscription"
+  deconnexion: "Déconnexion"
