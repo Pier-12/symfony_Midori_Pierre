@@ -12,7 +12,7 @@ class CategorieType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom')
+            ->add('nom', null, ['label' => 'categorie.nom'])
         ;
     }
 
@@ -20,6 +20,7 @@ class CategorieType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Categorie::class,
+            'translation_domain' => 'admin',
         ]);
     }
 }
