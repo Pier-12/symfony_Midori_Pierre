@@ -27,14 +27,15 @@ class Reservation
     #[ORM\Column]
     private ?\DateTimeImmutable $dateReservation = null;
 
+    // Active par défaut, passe à false quand la réservation est annulée
+    #[ORM\Column]
+    private bool $etat = true;
+
     public function __construct()
     {
         // Date de réservation posée automatiquement à la création
         $this->dateReservation = new \DateTimeImmutable();
     }
-
-    #[ORM\Column]
-    private ?bool $etat = true;
 
     public function getId(): ?int
     {
