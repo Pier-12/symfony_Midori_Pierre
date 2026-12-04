@@ -2,3 +2,23 @@ categorie:
     nom:
         not_blank: "Le nom de la catégorie est obligatoire."
         too_long: "Le nom ne peut pas dépasser {{ limit }} caractères."
+evenement:
+    titre:
+        not_blank: "Le titre est obligatoire."
+        too_long: "Le titre ne peut pas dépasser {{ limit }} caractères."
+    description:
+        not_blank: "La description est obligatoire."
+    date:
+        not_null: "La date est obligatoire."
+        future: "La date doit être dans le futur."
+    lieu:
+        not_blank: "Le lieu est obligatoire."
+        too_long: "Le lieu ne peut pas dépasser {{ limit }} caractères."
+    places:
+        not_null: "Le nombre de places est obligatoire."
+        positive: "Le nombre de places doit être supérieur à zéro."
+    prix:
+        not_null: "Le prix est obligatoire."
+        positive_or_zero: "Le prix ne peut pas être négatif."
+    categorie:
+        not_null: "La catégorie est obligatoire."
