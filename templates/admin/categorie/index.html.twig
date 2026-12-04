@@ -1,16 +1,17 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
 
-{% block title %}Categorie index{% endblock %}
+{% block title %}{{ 'categorie.index.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Categorie index</h1>
+    <h1>{{ 'categorie.index.titre'|trans }}</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>actions</th>
+                <th>{{ 'categorie.index.id'|trans }}</th>
+                <th>{{ 'categorie.index.nom'|trans }}</th>
+                <th>{{ 'categorie.index.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -19,17 +20,17 @@
                 <td>{{ categorie.id }}</td>
                 <td>{{ categorie.nom }}</td>
                 <td>
-                    <a href="{{ path('app_admin_categorie_show', {'id': categorie.id}) }}">show</a>
-                    <a href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}">edit</a>
+                    <a href="{{ path('app_admin_categorie_show', {'id': categorie.id}) }}">{{ 'categorie.index.voir'|trans }}</a>
+                    <a href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}">{{ 'categorie.index.modifier'|trans }}</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">no records found</td>
+                <td colspan="3">{{ 'categorie.index.aucune'|trans }}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_admin_categorie_new') }}">Create new</a>
+    
+    <a href="{{ path('app_admin_categorie_new') }}">{{ 'categorie.index.creer'|trans }}</a>
 {% endblock %}

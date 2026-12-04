@@ -1,0 +1,19 @@
+categorie:
+    nom: "Nom"
+    index:
+        titre: "Catégories"
+        id: "Id"
+        nom: "Nom"
+        actions: "Actions"
+        voir: "Voir"
+        modifier: "Modifier"
+        aucune: "Aucune catégorie trouvée"
+        creer: "Créer une catégorie"
+flash:
+    categorie:
+        creee: "La catégorie a été créée."
+        modifiee: "La catégorie a été modifiée."
+        supprimee: "La catégorie a été supprimée."
+        echec: "Le formulaire contient des erreurs."
+        suppression_impossible: "Impossible de supprimer une catégorie qui contient des événements."
+        token_invalide: "Action refusée, jeton de sécurité invalide."
