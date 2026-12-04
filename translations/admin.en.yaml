@@ -1,0 +1,19 @@
+categorie:
+    nom: "Name"
+    index:
+        titre: "Categories"
+        id: "Id"
+        nom: "Name"
+        actions: "Actions"
+        voir: "Show"
+        modifier: "Edit"
+        aucune: "No categories found"
+        creer: "Create a category"
+flash:
+    categorie:
+        creee: "The category has been created."
+        modifiee: "The category has been updated."
+        supprimee: "The category has been deleted."
+        echec: "The form contains errors."
+        suppression_impossible: "A category that contains events cannot be deleted."
+        token_invalide: "Action refused, invalid security token."
