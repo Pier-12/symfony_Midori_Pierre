@@ -1,18 +1,18 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Billetterie{% endblock %}
+{% block title %}{{ 'accueil.titre'|trans }} - Billetterie{% endblock %}
 
 {% block body %}
 
-    <h1>Événements à venir</h1>
+    <h1>{{ 'accueil.titre' |trans }}</h1>
 
     {# Filtre par catégorie #}
     <form method="get" action="{{ path('app_accueil') }}">
-        <label for="categorie">Filtrer par catégorie :</label>
+        <label for="categorie">{{'accueil.filtre' |trans}}</label>
 
         <select name="categorie" id="categorie">
-            <option value="">Toutes les catégories</option>
+            <option value="">{{ 'accueil.toutes_categories' |trans }}</option>
 
             {% for categorie in categories %}
                 <option
@@ -26,7 +26,7 @@
             {% endfor %}
         </select>
 
-        <button type="submit">Filtrer</button>
+        <button type="submit">{{ 'accueil.bouton_filtrer' |trans }}</button>
     </form>
 
     {# Liste des événements #}
@@ -35,17 +35,17 @@
             <h2>{{ evenement.titre }}</h2>
 
             <p>{{ evenement.description }}</p>
-            <p>Date : {{ evenement.dateEvenement|date('d/m/Y à H:i') }}</p>
-            <p>Lieu : {{ evenement.lieu }}</p>
-            <p>Prix : {{ evenement.prix }} €</p>
-            <p>Catégorie : {{ evenement.categorie.nom }}</p>
+            <p>{{ 'accueil.date'|trans }} : {{ evenement.dateEvenement|date('d/m/Y à H:i') }}</p>
+            <p>{{ 'accueil.lieu'|trans }} : {{ evenement.lieu }}</p>
+            <p>{{ 'accueil.prix'|trans }} : {{ evenement.prix }} €</p>
+            <p>{{ 'accueil.categorie'|trans }} : {{ evenement.categorie.nom }}</p>
 
             {% if evenement.affiche %}
-                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="Affiche de {{ evenement.titre }}">
+                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ 'accueil.affiche'|trans }} {{ evenement.titre }}">
             {% endif %}
         </article>
     {% else %}
-        <p>Aucun événement à venir pour le moment.</p>
+        <p>{{ 'accueil.aucun_evenement'|trans }}</p>
     {% endfor %}
 
 {% endblock %}
