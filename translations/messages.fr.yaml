@@ -4,3 +4,27 @@ navbar:
   connexion: "Connexion"
   inscription: "Inscription"
   deconnexion: "Déconnexion"
+
+accueil:
+  titre: "Événements à venir"
+  filtre: "Filtrer par catégorie :"
+  toutes_categories: "Toutes les catégories"
+  bouton_filtrer: "Filtrer"
+  date: "Date"
+  lieu: "Lieu"
+  prix: "Prix"
+  categorie: "Catégorie"
+  affiche: "Affiche de"
+  aucun_evenement: "Aucun événement à venir pour le moment."
+
+erreur : 
+  accueil: "Retour à l'accueil"
+  403:
+    titre: "Accès interdit"
+    message: "Vous n'avez pas l'autorisation d'accéder à cette page."
+  404:
+    titre: "Page introuvable"
+    message: "La page que vous recherchez n'existe pas."
+  500:
+    titre: "Erreur serveur"
+    message: "Une erreur inattendue est survenue."

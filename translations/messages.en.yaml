@@ -4,3 +4,27 @@ navbar:
   connexion: "Login"
   inscription: "Register"
   deconnexion: "Logout"
+
+accueil:
+  titre: "Upcoming events"
+  filtre: "Filter by category:"
+  toutes_categories: "All categories"
+  bouton_filtrer: "Filter"
+  date: "Date"
+  lieu: "Location"
+  prix: "Price"
+  categorie: "Category"
+  affiche: "Poster of"
+  aucun_evenement: "No upcoming events at the moment."
+
+erreur:
+  accueil: "Back to home"
+  403:
+    titre: "Access denied"
+    message: "You are not allowed to access this page."
+  404:
+    titre: "Page not found"
+    message: "The page you are looking for does not exist."
+  500:
+    titre: "Server error"
+    message: "An unexpected error occurred."
