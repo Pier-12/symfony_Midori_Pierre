@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} 403 - Accès interdit{% endblock %}
+{% block title %}{{'erreur.403.titre'|trans}}{% endblock %}
 
 {% block body %}
     <div class="text-center my-5">
         <h1>403</h1>
-        <h2>Accès interdit</h2>
+        <h2>{{ 'erreur.403.titre'|trans }}</h2>
 
-        <p>Vous n'avez pas les autorisation nécessaire pour acceder a cette page.</p>
+        <p>{{ 'erreur.403.message'|trans }}</p>
 
         <a href="{{path('app_accueil')}}" class="btn btn-primary">
-            Retour à l'accueil
+            {{ 'erreur.accueil'|trans }}
         </a>
     </div>
 {% endblock %}
