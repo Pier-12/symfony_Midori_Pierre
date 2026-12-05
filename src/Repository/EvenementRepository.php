@@ -31,6 +31,23 @@ class EvenementRepository extends ServiceEntityRepository
 
         return $query->getQuery()->getResult();
     }
+    /**
+     * Événements dont les réservations actives remplissent toutes les places.
+     *
+     * @return Evenement[]
+     */
+    public function findEvenementsComplets(): array
+    {
+        return $this->createQueryBuilder('e')
+            // Seules les réservations non annulées occupent des places
+            ->leftJoin('e.reservations', 'r', 'WITH', 'r.etat = true')
+            ->groupBy('e.id')
+            // Un événement sans réservation vaut zéro place prise, d'où le COALESCE
+            ->having('e.nombrePlaces <= COALESCE(SUM(r.nombrePlaces), 0)')
+            ->orderBy('e.dateEvenement', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
 //    /**
 //     * @return Evenement[] Returns an array of Evenement objects
