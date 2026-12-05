@@ -1,0 +1,7 @@
+{% trans_default_domain 'admin' %}
+
+{# La confirmation est traduite et échappée pour rester valide dans la chaîne JavaScript #}
+<form method="post" action="{{ path('app_admin_evenement_delete', {'id': evenement.id}) }}" onsubmit="return confirm('{{ 'evenement.confirmer_suppression'|trans|e('js') }}');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
+    <button class="btn">{{ 'evenement.supprimer'|trans }}</button>
+</form>

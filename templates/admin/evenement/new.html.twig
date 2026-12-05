@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'evenement.new.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'evenement.new.titre'|trans }}</h1>
+
+    {{ include('admin/evenement/_form.html.twig', {'button_label': 'evenement.enregistrer'|trans}) }}
+
+    <a href="{{ path('app_admin_evenement_index') }}">{{ 'evenement.retour'|trans }}</a>
+{% endblock %}

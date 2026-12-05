@@ -1,0 +1,7 @@
+{% trans_default_domain 'admin' %}
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    {# Libellé transmis par new et edit, texte traduit par défaut sinon #}
+    <button class="btn">{{ button_label|default('evenement.enregistrer'|trans) }}</button>
+{{ form_end(form) }}

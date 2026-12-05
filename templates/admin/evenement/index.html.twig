@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'evenement.index.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'evenement.index.titre'|trans }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ 'evenement.index.id'|trans }}</th>
+                <th>{{ 'evenement.titre'|trans }}</th>
+                <th>{{ 'evenement.date'|trans }}</th>
+                <th>{{ 'evenement.lieu'|trans }}</th>
+                <th>{{ 'evenement.places'|trans }}</th>
+                <th>{{ 'evenement.prix'|trans }}</th>
+                <th>{{ 'evenement.categorie'|trans }}</th>
+                <th>{{ 'evenement.index.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td>{{ evenement.id }}</td>
+                <td>{{ evenement.titre }}</td>
+                <td>{{ evenement.dateEvenement ? evenement.dateEvenement|date('d/m/Y H:i') : '' }}</td>
+                <td>{{ evenement.lieu }}</td>
+                <td>{{ evenement.nombrePlaces }}</td>
+                <td>{{ evenement.prix }} €</td>
+                <td>{{ evenement.categorie.nom }}</td>
+                <td>
+                    <a href="{{ path('app_admin_evenement_show', {'id': evenement.id}) }}">{{ 'evenement.index.voir'|trans }}</a>
+                    <a href="{{ path('app_admin_evenement_edit', {'id': evenement.id}) }}">{{ 'evenement.index.modifier'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">{{ 'evenement.index.aucun'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_admin_evenement_new') }}">{{ 'evenement.index.creer'|trans }}</a>
+{% endblock %}
