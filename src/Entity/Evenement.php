@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EvenementRepository::class)]
 class Evenement
@@ -17,21 +18,36 @@ class Evenement
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    // Titre obligatoire et limité à la taille de la colonne
+    #[Assert\NotBlank(message: 'evenement.titre.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'evenement.titre.too_long')]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'evenement.description.not_blank')]
     private ?string $description = null;
 
     #[ORM\Column]
+    // Un événement ne peut être programmé que dans le futur
+    #[Assert\NotNull(message: 'evenement.date.not_null')]
+    #[Assert\GreaterThan('now', message: 'evenement.date.future')]
     private ?\DateTimeImmutable $dateEvenement = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'evenement.lieu.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'evenement.lieu.too_long')]
     private ?string $lieu = null;
 
     #[ORM\Column]
+    // Au moins une place, sinon l'événement ne peut pas être réservé
+    #[Assert\NotNull(message: 'evenement.places.not_null')]
+    #[Assert\Positive(message: 'evenement.places.positive')]
     private ?int $nombrePlaces = null;
 
     #[ORM\Column(type: Types::FLOAT)]
+    // Gratuit autorisé, prix négatif interdit
+    #[Assert\NotNull(message: 'evenement.prix.not_null')]
+    #[Assert\PositiveOrZero(message: 'evenement.prix.positive_or_zero')]
     private ?float $prix = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -42,6 +58,8 @@ class Evenement
 
     #[ORM\ManyToOne(inversedBy: 'evenements')]
     #[ORM\JoinColumn(nullable: false)]
+    // Catégorie obligatoire car la colonne ne peut pas être nulle
+    #[Assert\NotNull(message: 'evenement.categorie.not_null')]
     private ?Categorie $categorie = null;
 
     /**

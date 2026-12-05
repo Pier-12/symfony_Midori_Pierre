@@ -10,10 +10,17 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/admin/evenement')]
+// Double protection en plus de access_control
+#[IsGranted('ROLE_ADMIN')]
 final class EvenementController extends AbstractController
 {
+        public function __construct(private TranslatorInterface $translator)
+    {
+    }
     #[Route(name: 'app_admin_evenement_index', methods: ['GET'])]
     public function index(EvenementRepository $evenementRepository): Response
     {
@@ -33,7 +40,15 @@ final class EvenementController extends AbstractController
             $entityManager->persist($evenement);
             $entityManager->flush();
 
+            // Confirmation affichée dans la langue courante
+            $this->addFlash('success', $this->translator->trans('flash.evenement.cree', domain: 'admin'));
+
             return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        // Formulaire envoyé mais invalide, on prévient l'admin
+        if ($form->isSubmitted()) {
+            $this->addFlash('error', $this->translator->trans('flash.evenement.echec', domain: 'admin'));
         }
 
         return $this->render('admin/evenement/new.html.twig', [
@@ -59,7 +74,15 @@ final class EvenementController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
+            // Confirmation affichée dans la langue courante
+            $this->addFlash('success', $this->translator->trans('flash.evenement.modifie', domain: 'admin'));
+
             return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        // Formulaire envoyé mais invalide, on prévient l'admin
+        if ($form->isSubmitted()) {
+            $this->addFlash('error', $this->translator->trans('flash.evenement.echec', domain: 'admin'));
         }
 
         return $this->render('admin/evenement/edit.html.twig', [
@@ -71,10 +94,24 @@ final class EvenementController extends AbstractController
     #[Route('/{id}', name: 'app_admin_evenement_delete', methods: ['POST'])]
     public function delete(Request $request, Evenement $evenement, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$evenement->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($evenement);
-            $entityManager->flush();
+        // Le jeton CSRF protège contre une suppression déclenchée depuis un autre site
+        if (!$this->isCsrfTokenValid('delete'.$evenement->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('error', $this->translator->trans('flash.evenement.token_invalide', domain: 'admin'));
+
+            return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
         }
+
+        // Un événement déjà réservé ne peut pas être supprimé sans casser les réservations liées
+        if (!$evenement->getReservations()->isEmpty()) {
+            $this->addFlash('error', $this->translator->trans('flash.evenement.suppression_impossible', domain: 'admin'));
+
+            return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        $entityManager->remove($evenement);
+        $entityManager->flush();
+
+        $this->addFlash('success', $this->translator->trans('flash.evenement.supprime', domain: 'admin'));
 
         return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
     }
