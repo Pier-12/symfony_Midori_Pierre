@@ -41,3 +41,16 @@ evenement:
         modifier: "Modifier"
         aucun: "Aucun événement trouvé"
         creer: "Créer un événement"
+    affiche: "Affiche"
+    date_creation: "Date de création"
+    retour: "Retour à la liste"
+    supprimer: "Supprimer"
+    enregistrer: "Enregistrer"
+    mettre_a_jour: "Mettre à jour"
+    confirmer_suppression: "Voulez-vous vraiment supprimer cet événement ?"
+    new:
+        titre: "Créer un événement"
+    edit:
+        titre: "Modifier l'événement"
+    show:
+        titre: "Détail de l'événement"
