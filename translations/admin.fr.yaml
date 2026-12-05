@@ -24,6 +24,7 @@ flash:
         echec: "Le formulaire contient des erreurs."
         suppression_impossible: "Impossible de supprimer un événement qui a des réservations."
         token_invalide: "Action refusée, jeton de sécurité invalide."
+        upload_echec: "L'affiche n'a pas pu être enregistrée."
 evenement:
     titre: "Titre"
     description: "Description"

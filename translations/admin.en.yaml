@@ -24,6 +24,7 @@ flash:
         echec: "The form contains errors."
         suppression_impossible: "An event that has bookings cannot be deleted."
         token_invalide: "Action refused, invalid security token."
+        upload_echec: "The poster could not be saved."
 evenement:
     titre: "Title"
     description: "Description"
