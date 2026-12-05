@@ -12,15 +12,24 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[Route('/admin/evenement')]
 // Double protection en plus de access_control
 #[IsGranted('ROLE_ADMIN')]
 final class EvenementController extends AbstractController
 {
-        public function __construct(private TranslatorInterface $translator)
-    {
+    public function __construct(
+        private TranslatorInterface $translator,
+        private SluggerInterface $slugger,
+        // Dossier défini dans services.yaml, jamais écrit en dur dans le contrôleur
+        #[Autowire('%affiches_directory%')] private string $affichesDirectory,
+    ) {
     }
+
     #[Route(name: 'app_admin_evenement_index', methods: ['GET'])]
     public function index(EvenementRepository $evenementRepository): Response
     {
@@ -37,6 +46,7 @@ final class EvenementController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->enregistrerAffiche($form->get('affiche')->getData(), $evenement);
             $entityManager->persist($evenement);
             $entityManager->flush();
 
@@ -72,6 +82,7 @@ final class EvenementController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->enregistrerAffiche($form->get('affiche')->getData(), $evenement);
             $entityManager->flush();
 
             // Confirmation affichée dans la langue courante
@@ -114,5 +125,32 @@ final class EvenementController extends AbstractController
         $this->addFlash('success', $this->translator->trans('flash.evenement.supprime', domain: 'admin'));
 
         return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
+    }
+    private function enregistrerAffiche(?UploadedFile $fichier, Evenement $evenement): void
+    {
+        // Aucun fichier envoyé, on garde l'affiche actuelle
+        if ($fichier === null) {
+            return;
+        }
+
+        // Nom nettoyé plus identifiant unique pour éviter les collisions et les caractères dangereux
+        $nomOriginal = pathinfo($fichier->getClientOriginalName(), PATHINFO_FILENAME);
+        $nouveauNom = $this->slugger->slug($nomOriginal).'-'.uniqid().'.'.$fichier->guessExtension();
+
+        try {
+            $fichier->move($this->affichesDirectory, $nouveauNom);
+        } catch (FileException) {
+            $this->addFlash('error', $this->translator->trans('flash.evenement.upload_echec', domain: 'admin'));
+
+            return;
+        }
+
+        // Supprime l'ancienne affiche quand elle est remplacée
+        $ancienne = $evenement->getAffiche();
+        if ($ancienne !== null && is_file($this->affichesDirectory.'/'.$ancienne)) {
+            unlink($this->affichesDirectory.'/'.$ancienne);
+        }
+
+        $evenement->setAffiche($nouveauNom);
     }
 }
