@@ -32,5 +32,15 @@
 
         <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
 
+        {% if app.user %}
+        <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
+        class="btn btn-success mt-3">
+            Réserver des places
+        </a>
+        {% else %}
+        <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
+            Connectez-vous pour réserver
+        </a>
+        {% endif %}
     </div>
 {% endblock %}
