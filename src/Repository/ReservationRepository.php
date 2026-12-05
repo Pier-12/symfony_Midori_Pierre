@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Reservation;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\Evenement;
 
 /**
  * @extends ServiceEntityRepository<Reservation>
@@ -14,6 +15,17 @@ class ReservationRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Reservation::class);
+    }
+
+    public function compterPlacesReservees(Evenement $evenement): int
+    {
+        return (int) $this->createQueryBuilder('r')
+            ->select('SUM(r.nombrePlaces)')
+            ->andWhere('r.evenement = :evenement')
+            ->andWhere('r.etat = true')
+            ->setParameter('evenement', $evenement)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
 //    /**
