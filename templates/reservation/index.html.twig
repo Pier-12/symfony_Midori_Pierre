@@ -42,6 +42,16 @@
                                 Annulée
                             {% endif %}
                         </p>
+
+                        {% if reservation.etat and reservation.evenement.dateEvenement > date() %}
+                            <form method="post" action="{{path('app_reservation_cancel', {id: reservation.id}) }}">
+                                <input type="hidden" name="_token" value="{{csrf_token('annuler' ~ reservation.id) }}">
+
+                                <button type="submit" class="btn btn-danger">
+                                    Annuler ma reseravation
+                                </button>
+                            </form>
+                        {% endif %}
                     </div>
                 </div>
             {% endfor %}
