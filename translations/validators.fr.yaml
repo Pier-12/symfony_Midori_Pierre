@@ -22,3 +22,6 @@ evenement:
         positive_or_zero: "Le prix ne peut pas être négatif."
     categorie:
         not_null: "La catégorie est obligatoire."
+    affiche:
+        too_big: "L'affiche est trop lourde, {{ limit }} {{ suffix }} maximum."
+        type: "L'affiche doit être une image JPEG, PNG ou WebP."

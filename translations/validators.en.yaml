@@ -22,3 +22,6 @@ evenement:
         positive_or_zero: "The price cannot be negative."
     categorie:
         not_null: "The category is required."
+    affiche:
+        too_big: "The poster is too large, {{ limit }} {{ suffix }} maximum."
+        type: "The poster must be a JPEG, PNG or WebP image."
