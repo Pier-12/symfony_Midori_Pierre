@@ -1,0 +1,4 @@
+categorie:
+    nom:
+        not_blank: "The category name is required."
+        too_long: "The name cannot be longer than {{ limit }} characters."

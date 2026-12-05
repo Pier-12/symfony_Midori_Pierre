@@ -1,0 +1,18 @@
+navbar:
+  accueil: "Home"
+  evenements: "Events"
+  connexion: "Login"
+  inscription: "Register"
+  deconnexion: "Logout"
+
+accueil:
+  titre: "Upcoming events"
+  filtre: "Filter by category:"
+  toutes_categories: "All categories"
+  bouton_filtrer: "Filter"
+  date: "Date"
+  lieu: "Location"
+  prix: "Price"
+  categorie: "Category"
+  affiche: "Poster of"
+  aucun_evenement: "No upcoming events at the moment."
