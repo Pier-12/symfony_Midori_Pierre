@@ -41,7 +41,11 @@
             <p>{{ 'accueil.categorie'|trans }} : {{ evenement.categorie.nom }}</p>
 
             {% if evenement.affiche %}
-                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ 'accueil.affiche'|trans }} {{ evenement.titre }}">
+                {# Ratio 4/3 et largeur plafonnée pour garder des vignettes homogènes sans trop recadrer #}
+                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
+                     alt="Affiche de {{ evenement.titre }}"
+                     class="img-fluid rounded"
+                     style="width: 100%; max-width: 400px; aspect-ratio: 4 / 3; object-fit: cover;">
             {% endif %}
         </article>
     {% else %}
