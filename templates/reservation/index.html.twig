@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+        <h1>Mes réservations</h1>
+
+        {% if reservations is empty %}
+            <p>Vous n'avez aucune réservation pour le moment.</p>
+        {% else %}
+            {% for reservation in reservations %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h2>{{ reservation.evenement.titre }}</h2>
+
+                        <p>
+                            Date de l'événement :
+                            {{ reservation.evenement.dateEvenement|date('d/m/Y à H:i') }}
+                        </p>
+
+                        <p>
+                            Nombre de places :
+                            {{ reservation.nombrePlaces }}
+                        </p>
+
+                        <p>
+                            Prix total :
+                            {{ (reservation.nombrePlaces * reservation.evenement.prix)|number_format(2, ',', ' ') }} €
+                        </p>
+
+                        <p>
+                            Date de réservation :
+                            {{ reservation.dateReservation|date('d/m/Y à H:i') }}
+                        </p>
+
+                        <p>
+                            Statut :
+                            {% if reservation.etat %}
+                                Active
+                            {% else %}
+                                Annulée
+                            {% endif %}
+                        </p>
+
+                        {% if reservation.etat and reservation.evenement.dateEvenement > date() %}
+                            <form method="post" action="{{path('app_reservation_cancel', {id: reservation.id}) }}">
+                                <input type="hidden" name="_token" value="{{csrf_token('annuler' ~ reservation.id) }}">
+
+                                <button type="submit" class="btn btn-danger">
+                                    Annuler ma reseravation
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}
