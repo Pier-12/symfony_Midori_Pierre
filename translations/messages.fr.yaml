@@ -17,7 +17,7 @@ accueil:
   affiche: "Affiche de"
   aucun_evenement: "Aucun événement à venir pour le moment."
 
-erreur : 
+erreur: 
   accueil: "Retour à l'accueil"
   403:
     titre: "Accès interdit"
