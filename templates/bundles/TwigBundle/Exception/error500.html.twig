@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} 500 - Erreur serveur{% endblock %}
+
+{% block body %}
+    <div class="text-center my-5">
+        <h1>500</h1>
+        <h2>Erreur serveur</h2>
+
+        <p>Une erreur inattendu est survenue. Veuillez réessayer plus tard.</p>
+
+        <a href="{{path('app_accueil')}}" class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+{% endblock %}
