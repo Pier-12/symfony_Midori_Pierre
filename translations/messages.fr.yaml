@@ -16,3 +16,15 @@ accueil:
   categorie: "Catégorie"
   affiche: "Affiche de"
   aucun_evenement: "Aucun événement à venir pour le moment."
+
+erreur : 
+  accueil: "Retour à l'accueil"
+  403:
+    titre: "Accès interdit"
+    message: "Vous n'avez pas l'autorisation d'accéder à cette page."
+  404:
+    titre: "Page introuvable"
+    message: "La page que vous recherchez n'existe pas."
+  500:
+    titre: "Erreur serveur"
+    message: "Une erreur inattendue est survenue."

@@ -34,6 +34,14 @@ use Symfony\Component\Routing\Attribute\Route;
             'categories' => $categories,
             'categorieSelectionnee' => $categorie,
         ]);
+
     }
+
+     // Route temporaire pour tester la page 403
+    //#[Route('/test-403', name: 'test_403')]
+    //public function test403(): Response
+    //{
+        //throw $this->createAccessDeniedException();
+    //} 
 }
 ?>
