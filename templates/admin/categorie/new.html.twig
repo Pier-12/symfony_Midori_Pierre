@@ -1,11 +1,12 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
 
-{% block title %}New Categorie{% endblock %}
+{% block title %}{{ 'categorie.new.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Create new Categorie</h1>
+    <h1>{{ 'categorie.new.titre'|trans }}</h1>
 
-    {{ include('admin/categorie/_form.html.twig') }}
+    {{ include('admin/categorie/_form.html.twig', {'button_label': 'categorie.enregistrer'|trans}) }}
 
-    <a href="{{ path('app_admin_categorie_index') }}">back to list</a>
+    <a href="{{ path('app_admin_categorie_index') }}">{{ 'categorie.retour'|trans }}</a>
 {% endblock %}

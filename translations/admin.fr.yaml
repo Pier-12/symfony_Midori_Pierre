@@ -1,5 +1,16 @@
 categorie:
     nom: "Nom"
+    retour: "Retour à la liste"
+    supprimer: "Supprimer"
+    enregistrer: "Enregistrer"
+    mettre_a_jour: "Mettre à jour"
+    confirmer_suppression: "Voulez-vous vraiment supprimer cette catégorie ?"
+    new:
+        titre: "Créer une catégorie"
+    edit:
+        titre: "Modifier la catégorie"
+    show:
+        titre: "Détail de la catégorie"
     index:
         titre: "Catégories"
         id: "Id"
