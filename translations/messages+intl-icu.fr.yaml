@@ -1,0 +1,2 @@
+evenement:
+    places_restantes: "{count, plural, =0 {Aucune place restante} one {# place restante} other {# places restantes}}"
