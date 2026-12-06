@@ -28,3 +28,8 @@ erreur:
   500:
     titre: "Erreur serveur"
     message: "Une erreur inattendue est survenue."
+
+flash:
+  reservation:
+    places_insuffisantes: "Il ne reste pas assez de places disponibles."
+    succes: "Votre réservation a été enregistrée."

@@ -28,3 +28,8 @@ erreur:
   500:
     titre: "Server error"
     message: "An unexpected error occurred."
+
+flash:
+  reservation:
+    places_insuffisantes: "There are not enough seats available."
+    succes: "Your reservation has been saved."

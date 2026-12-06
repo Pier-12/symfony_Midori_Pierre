@@ -38,7 +38,7 @@ class ReservationController extends AbstractController
 
             // Vérifier qu'il reste assez de places
             if ($reservation->getNombrePlaces() > $placesRestantes) {
-                $this->addFlash('error', 'Il ne reste pas assez de places disponibles.');
+                $this->addFlash('error', 'flash.reservation.places_insuffisantes');
             } else {
                 // Associer automatiquement l'utilisateur et l'événement
                 $reservation->setUtilisateur($this->getUser());
@@ -47,7 +47,7 @@ class ReservationController extends AbstractController
                 $entityManager->persist($reservation);
                 $entityManager->flush();
 
-                $this->addFlash('success', 'Votre réservation a été enregistrée.');
+                $this->addFlash('success', 'flash.reservation.succes');
 
                 return $this->redirectToRoute('app_evenement_show', [
                     'id' => $evenement->getId(),
@@ -55,9 +55,13 @@ class ReservationController extends AbstractController
             }
         }
 
+        $placesReservees = $reservationRepository->compterPlacesReservees($evenement);
+        $placesRestantes = $evenement->getNombrePlaces() - $placesReservees;
+
         return $this->render('reservation/new.html.twig', [
             'form' => $form->createView(),
             'evenement' => $evenement,
+            'placesRestantes' => $placesRestantes,
         ]);
     }
 }
