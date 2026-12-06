@@ -32,4 +32,28 @@ class EvenementController extends AbstractController
             'placesRestantes' => $placesRestantes,
         ]);
     }
+
+
+    // Afficher tous les événements à venir
+    #[Route('/evenements', name: 'app_evenements')]
+    public function index(
+        EvenementRepository $evenementRepository,
+        ReservationRepository $reservationRepository
+    ): Response {
+        $evenements = $evenementRepository->findEvenementsAvenir(null);
+
+        $placesRestantes = [];
+
+        foreach ($evenements as $evenement) {
+            $placesReservees = $reservationRepository->compterPlacesReservees($evenement);
+
+            $placesRestantes[$evenement->getId()] =
+                $evenement->getNombrePlaces() - $placesReservees;
+        }
+
+        return $this->render('evenement/index.html.twig', [
+            'evenements' => $evenements,
+            'placesRestantes' => $placesRestantes,
+        ]);
+    }
 }

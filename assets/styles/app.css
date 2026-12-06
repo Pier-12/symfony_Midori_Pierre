@@ -1,3 +1,63 @@
+
+/* Style général */
 body {
-    background-color: skyblue;
+    background-color: #f5f6f8;
+    color: #333333;
+    font-family: Arial, sans-serif;
+}
+
+/* Titres */
+h1, h2, h3 {
+    color: #263445;
+    margin-bottom: 20px;
+}
+
+/* Contenu principal */
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Cartes des événements */
+.card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Images */
+.card img {
+    border-radius: 6px;
+}
+
+/* Boutons */
+.btn {
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+/* Formulaires */
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Messages */
+.alert {
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 15px;
 }
