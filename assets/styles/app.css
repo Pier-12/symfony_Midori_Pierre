@@ -1,7 +1,7 @@
 
 /* Style général */
 body {
-    background-color: lightblue;
+    background-color: #eaf3f8;
     color: #333333;
     font-family: Arial, sans-serif;
 }
@@ -9,7 +9,13 @@ body {
 /* Titres */
 h1, h2, h3 {
     color: #263445;
-    margin-bottom: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 /* Contenu principal */
@@ -18,59 +24,82 @@ h1, h2, h3 {
     padding-bottom: 20px;
 }
 
-/* Cartes des événements */
+/* Cartes */
 .card {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
     padding: 20px;
+    box-shadow: 0 3px 10px rgba(38, 52, 69, 0.06);
 }
 
 /* Images */
 .card img {
-    border-radius: 6px;
+    border-radius: 9px;
+    object-fit: cover;
 }
 
 /* Boutons */
 .btn {
-    border-radius: 5px;
-    padding: 8px 15px;
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-weight: 500;
 }
 
 /* Formulaires */
 form label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     font-weight: bold;
+    color: #344054;
 }
 
 form input,
 form select,
 form textarea {
     width: 100%;
-    padding: 9px;
-    margin-bottom: 15px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ccd6df;
+    border-radius: 7px;
     box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #6689a8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 137, 168, 0.15);
+}
+
+/* Tableaux */
+table {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th {
+    background-color: #e8eff5;
+    color: #263445;
 }
 
 /* Messages */
 .alert {
-    border-radius: 5px;
-    padding: 12px;
+    border-radius: 8px;
+    padding: 12px 15px;
     margin-bottom: 15px;
 }
-
 
 /* Barre de navigation */
 .navbar-site {
     background-color: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid #dce5eb;
     padding: 15px 25px;
     margin-bottom: 20px;
 }
-
 
 .navbar-contenu {
     display: flex;
@@ -97,7 +126,6 @@ form textarea {
     background-color: #eef1f5;
     color: #1d3557;
 }
-
 
 /* Boutons de langue */
 .navbar-contenu a[href*="/change-langue/"] {

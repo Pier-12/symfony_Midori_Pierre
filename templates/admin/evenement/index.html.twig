@@ -30,8 +30,19 @@
                 <td>{{ evenement.prix }} €</td>
                 <td>{{ evenement.categorie.nom }}</td>
                 <td>
-                    <a href="{{ path('app_admin_evenement_show', {'id': evenement.id}) }}">{{ 'evenement.index.voir'|trans }}</a>
-                    <a href="{{ path('app_admin_evenement_edit', {'id': evenement.id}) }}">{{ 'evenement.index.modifier'|trans }}</a>
+                    <a href="{{ path('app_admin_evenement_show', {'id': evenement.id}) }}">
+                        {{ 'evenement.index.voir'|trans }}
+                    </a>
+
+                    <a href="{{ path('app_admin_evenement_edit', {'id': evenement.id}) }}">
+                        {{ 'evenement.index.modifier'|trans }}
+                    </a>
+                    
+                    {% if is_granted('ROLE_SUPER_ADMIN') %}
+                        <a href="{{ path('app_super_admin_reservations', {'id': evenement.id}) }}">
+                            {{ 'super_admin.voir_reservations'|trans }}
+                        </a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
