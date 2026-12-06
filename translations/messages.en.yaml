@@ -65,3 +65,30 @@ compte:
   prenom: "First name"
   email: "Email address"
   enregistrer: "Save changes"
+
+evenement:
+  retour: "Back to events"
+  affiche_alt: "Poster for"
+  date: "Date"
+  lieu: "Location"
+  prix: "Price"
+  categorie: "Category"
+  places_restantes: "Remaining seats"
+  reserver: "Book seats"
+  connectez_vous: "Log in to book"
+
+connexion:
+  titre: "Login"
+  deja_connecte: "You are logged in as"
+  email: "Email address"
+  mot_de_passe: "Password"
+  bouton: "Sign in"
+
+inscription:
+  titre: "Register"
+  nom: "Last name"
+  prenom: "First name"
+  email: "Email address"
+  mot_de_passe: "Password"
+  conditions: "I agree to the terms"
+  bouton: "Sign up"

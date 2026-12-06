@@ -7,40 +7,41 @@
     <div class="container my-4">
 
         <a href="{{ path('app_accueil') }}" class="btn btn-secondary mb-3">
-            Retour aux événements
+            {{ 'evenement.retour'|trans }}
         </a>
 
         <h1>{{ evenement.titre }}</h1>
 
         {% if evenement.affiche %}
             <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
-                 alt="Affiche de {{ evenement.titre }}"
+                 alt="{{ 'evenement.affiche_alt'|trans }} {{ evenement.titre }}"
                  class="img-fluid mb-3">
         {% endif %}
 
         <p>{{ evenement.description }}</p>
 
-        <p><strong>Date :</strong>
-            {{ evenement.dateEvenement|date('d/m/Y à H:i') }}
+        <p>
+            <strong>{{ 'evenement.date'|trans }} :</strong>
+            {{ evenement.dateEvenement|date('d/m/Y H:i') }}
         </p>
 
-        <p><strong>Lieu :</strong> {{ evenement.lieu }}</p>
+        <p><strong>{{ 'evenement.lieu'|trans }} :</strong> {{ evenement.lieu }}</p>
 
-        <p><strong>Prix :</strong> {{ evenement.prix }} €</p>
+        <p><strong>{{ 'evenement.prix'|trans }} :</strong> {{ evenement.prix }} €</p>
 
-        <p><strong>Catégorie :</strong> {{ evenement.categorie.nom }}</p>
+        <p><strong>{{ 'evenement.categorie'|trans }} :</strong> {{ evenement.categorie.nom }}</p>
 
-        <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
+        <p><strong>{{ 'evenement.places_restantes'|trans }} :</strong> {{ placesRestantes }}</p>
 
         {% if app.user %}
-        <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
-        class="btn btn-success mt-3">
-            Réserver des places
-        </a>
+            <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
+               class="btn btn-success mt-3">
+                {{ 'evenement.reserver'|trans }}
+            </a>
         {% else %}
-        <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
-            Connectez-vous pour réserver
-        </a>
+            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
+                {{ 'evenement.connectez_vous'|trans }}
+            </a>
         {% endif %}
     </div>
 {% endblock %}

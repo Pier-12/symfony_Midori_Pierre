@@ -25,3 +25,9 @@ evenement:
     affiche:
         too_big: "The poster is too large, {{ limit }} {{ suffix }} maximum."
         type: "The poster must be a JPEG, PNG or WebP image."
+
+"Veuillez saisir votre nom.": "Please enter your last name."
+"Veuillez saisir votre prénom.": "Please enter your first name."
+"You should agree to our terms.": "You must agree to the terms."
+"Please enter a password": "Please enter a password."
+"Your password should be at least {{ limit }} characters": "Your password must be at least {{ limit }} characters."

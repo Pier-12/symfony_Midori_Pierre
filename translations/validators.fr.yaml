@@ -25,3 +25,9 @@ evenement:
     affiche:
         too_big: "L'affiche est trop lourde, {{ limit }} {{ suffix }} maximum."
         type: "L'affiche doit être une image JPEG, PNG ou WebP."
+
+"Veuillez saisir votre nom.": "Veuillez saisir votre nom."
+"Veuillez saisir votre prénom.": "Veuillez saisir votre prénom."
+"You should agree to our terms.": "Vous devez accepter les conditions."
+"Please enter a password": "Veuillez saisir un mot de passe."
+"Your password should be at least {{ limit }} characters": "Votre mot de passe doit contenir au moins {{ limit }} caractères."
