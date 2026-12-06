@@ -99,7 +99,7 @@ La hiérarchie `ROLE_SUPER_ADMIN` puis `ROLE_ADMIN` puis `ROLE_USER` est défini
 | Page                                | Adresse                                    |
 | ----------------------------------- | ------------------------------------------ |
 | Accueil                             | `/`                                        |
-| Fiche d'un événement                | `/evenement/{id}`                          |
+| Liste des événements                | `/evenements/`                             |
 | Réservation                         | `/evenement/{id}/reservation`              |
 | Mes réservations                    | `/mes-reservations`                        |
 | Mon compte                          | `/mon-compte`                              |
