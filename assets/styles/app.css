@@ -1,7 +1,7 @@
 
 /* Style général */
 body {
-    background-color: #f5f6f8;
+    background-color: lightblue;
     color: #333333;
     font-family: Arial, sans-serif;
 }
@@ -60,4 +60,48 @@ form textarea {
     border-radius: 5px;
     padding: 12px;
     margin-bottom: 15px;
+}
+
+
+/* Barre de navigation */
+.navbar-site {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+}
+
+
+.navbar-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.navbar-contenu a {
+    color: #344054;
+    text-decoration: none;
+    padding: 8px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.navbar-contenu a:hover {
+    background-color: #eef1f5;
+    color: #1d3557;
+}
+
+
+/* Boutons de langue */
+.navbar-contenu a[href*="/change-langue/"] {
+    background-color: #f0f2f5;
+    font-weight: bold;
+    padding: 8px 11px;
 }
