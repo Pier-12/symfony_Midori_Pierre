@@ -7,10 +7,11 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
+#[UniqueEntity(fields: ['email'], message: 'utilisateur.email.unique')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -19,6 +20,10 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    // Email obligatoire, au bon format et dans la limite de la colonne
+    #[Assert\NotBlank(message: 'utilisateur.email.not_blank')]
+    #[Assert\Email(message: 'utilisateur.email.invalide')]
+    #[Assert\Length(max: 180, maxMessage: 'utilisateur.email.too_long')]
     private ?string $email = null;
 
     /**
@@ -34,9 +39,13 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'utilisateur.nom.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'utilisateur.nom.too_long')]
     private ?string $nom = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'utilisateur.prenom.not_blank')]
+    #[Assert\Length(max: 255, maxMessage: 'utilisateur.prenom.too_long')]
     private ?string $prenom = null;
 
     #[ORM\Column]

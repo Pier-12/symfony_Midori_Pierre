@@ -31,3 +31,15 @@ evenement:
 "You should agree to our terms.": "You must agree to the terms."
 "Please enter a password": "Please enter a password."
 "Your password should be at least {{ limit }} characters": "Your password must be at least {{ limit }} characters."
+utilisateur:
+    email:
+        not_blank: "The email address is required."
+        invalide: "The email address is not valid."
+        too_long: "The email address cannot be longer than {{ limit }} characters."
+        unique: "An account already exists with this email."
+    nom:
+        not_blank: "The last name is required."
+        too_long: "The last name cannot be longer than {{ limit }} characters."
+    prenom:
+        not_blank: "The first name is required."
+        too_long: "The first name cannot be longer than {{ limit }} characters."

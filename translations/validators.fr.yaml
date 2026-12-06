@@ -31,3 +31,15 @@ evenement:
 "You should agree to our terms.": "Vous devez accepter les conditions."
 "Please enter a password": "Veuillez saisir un mot de passe."
 "Your password should be at least {{ limit }} characters": "Votre mot de passe doit contenir au moins {{ limit }} caractères."
+utilisateur:
+    email:
+        not_blank: "L'adresse email est obligatoire."
+        invalide: "L'adresse email n'est pas valide."
+        too_long: "L'adresse email ne peut pas dépasser {{ limit }} caractères."
+        unique: "Un compte existe déjà avec cet email."
+    nom:
+        not_blank: "Le nom est obligatoire."
+        too_long: "Le nom ne peut pas dépasser {{ limit }} caractères."
+    prenom:
+        not_blank: "Le prénom est obligatoire."
+        too_long: "Le prénom ne peut pas dépasser {{ limit }} caractères."

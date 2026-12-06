@@ -48,6 +48,8 @@ reservation:
     nombre_places: "Number of seats"
     confirmer: "Confirm booking"
     retour: "Back to event"
+    annulation_succes: "Your booking has been cancelled."
+    annulation_echec: "The booking could not be cancelled."
 
 mes_reservations:
     titre: "My bookings"
