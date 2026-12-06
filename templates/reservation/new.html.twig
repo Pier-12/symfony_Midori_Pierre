@@ -1,28 +1,31 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Réserver des places{% endblock %}
+{% block title %}{{ 'reservation.titre'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container my-4">
-        <h1>Reserver des places</h1>
+        <h1>{{ 'reservation.titre'|trans }}</h1>
 
         <h2>{{ evenement.titre }}</h2>
 
-        <p>Places disponibles : {{ placesRestantes }}</p>
+        <p>{{ 'reservation.places_disponibles'|trans }} : {{ placesRestantes }}</p>
 
         {{ form_start(form) }}
 
-            {{ form_row(form.nombrePlaces) }}
+            {{ form_row(form.nombrePlaces, {
+                label: 'reservation.nombre_places'|trans
+            }) }}
 
             <button type="submit" class="btn btn-primary">
-                Confirmer la reservation
+                {{ 'reservation.confirmer'|trans }}
             </button>
         
         {{ form_end(form) }}
 
-        <a href="{{path('app_evenement_show', {id:evenement.id}) }}"
+        <a href="{{ path('app_evenement_show', {id: evenement.id}) }}"
             class="btn btn-secondary mt-3">
-            Retour à l'evenement
+            {{ 'reservation.retour'|trans }}
         </a>
     </div>
 {% endblock %}

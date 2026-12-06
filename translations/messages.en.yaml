@@ -4,6 +4,8 @@ navbar:
   connexion: "Login"
   inscription: "Register"
   deconnexion: "Logout"
+  mon_compte: "My account"
+  mes_reservations: "My bookings"
 
 accueil:
   titre: "Upcoming events"
@@ -33,3 +35,10 @@ flash:
   reservation:
     places_insuffisantes: "There are not enough seats available."
     succes: "Your reservation has been saved."
+
+reservation:
+  titre: "Book seats"
+  places_disponibles: "Available seats"
+  nombre_places: "Number of seats"
+  confirmer: "Confirm booking"
+  retour: "Back to event"

@@ -4,6 +4,8 @@ navbar:
   connexion: "Connexion"
   inscription: "Inscription"
   deconnexion: "Déconnexion"
+  mon_compte: "Mon compte"
+  mes_reservations: "Mes réservations"
 
 accueil:
   titre: "Événements à venir"
@@ -33,3 +35,10 @@ flash:
   reservation:
     places_insuffisantes: "Il ne reste pas assez de places disponibles."
     succes: "Votre réservation a été enregistrée."
+
+reservation:
+  titre: "Réserver des places"
+  places_disponibles: "Places disponibles"
+  nombre_places: "Nombre de places"
+  confirmer: "Confirmer la réservation"
+  retour: "Retour à l'événement"
