@@ -13,9 +13,11 @@
         <h1>{{ evenement.titre }}</h1>
 
         {% if evenement.affiche %}
+            {# Même vignette que sur l'accueil, ratio 4/3 et largeur plafonnée #}
             <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
                  alt="{{ 'evenement.affiche_alt'|trans }} {{ evenement.titre }}"
-                 class="img-fluid mb-3">
+                 class="img-fluid rounded mb-3"
+                 style="width: 100%; max-width: 400px; aspect-ratio: 4 / 3; object-fit: cover;">
         {% endif %}
 
         <p>{{ evenement.description }}</p>
@@ -31,7 +33,8 @@
 
         <p><strong>{{ 'evenement.categorie'|trans }} :</strong> {{ evenement.categorie.nom }}</p>
 
-        <p><strong>{{ 'evenement.places_restantes'|trans }} :</strong> {{ placesRestantes }}</p>
+        {# Message pluriel ICU : aucune place, une place ou plusieurs #}
+        <p>{{ 'restantes'|trans({'count': placesRestantes}, 'places+intl-icu') }}</p>
 
         {% if app.user %}
             <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
