@@ -1,4 +1,3 @@
-
 <nav>
     <div>
         <a href="{{ path('app_accueil') }}">
@@ -9,7 +8,8 @@
             {{ 'navbar.evenements'|trans }}
         </a>
 
-        {% if app.user %}
+        {# Liens réservés aux connectés #}
+        {% if is_granted('ROLE_USER') %}
             <a href="{{ path('app_mon_compte') }}">
                 {{ 'navbar.mon_compte'|trans }}
             </a>
@@ -17,7 +17,32 @@
             <a href="{{ path('app_mes_reservations') }}">
                 {{ 'navbar.mes_reservations'|trans }}
             </a>
+        {% endif %}
 
+        {# Liens réservés aux administrateurs, le super admin les hérite #}
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_admin_evenement_index') }}">
+                {{ 'navbar.admin_evenements'|trans }}
+            </a>
+
+            <a href="{{ path('app_admin_categorie_index') }}">
+                {{ 'navbar.admin_categories'|trans }}
+            </a>
+        {% endif %}
+
+        {# Liens réservés au super admin #}
+        {% if is_granted('ROLE_SUPER_ADMIN') %}
+            <a href="{{ path('app_super_admin_evenements_complets') }}">
+                {{ 'navbar.complets'|trans }}
+            </a>
+
+            <a href="{{ path('app_super_admin_inscrits') }}">
+                {{ 'navbar.inscrits'|trans }}
+            </a>
+        {% endif %}
+
+        {# Déconnexion pour un connecté, connexion et inscription pour un visiteur #}
+        {% if is_granted('ROLE_USER') %}
             <a href="{{ path('app_logout') }}">
                 {{ 'navbar.deconnexion'|trans }}
             </a>
