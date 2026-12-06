@@ -46,7 +46,7 @@ class ReservationRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    public function findByUtilisateur(utilisateur $utilisateur): array
+    public function findByUtilisateur(Utilisateur $utilisateur): array
     {
         return $this->createQueryBuilder('r')
             ->andWhere('r.utilisateur = :utilisateur')
