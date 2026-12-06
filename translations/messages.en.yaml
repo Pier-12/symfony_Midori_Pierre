@@ -38,9 +38,6 @@ flash:
     annulation_succes: "Your booking has been cancelled."
     annulation_echec: "Unable to cancel the booking. Invalid security token."
 
-  compte:
-    modifie: "Your account information has been updated."
-
 reservation:
   titre: "Book seats"
   places_disponibles: "Available seats"
@@ -59,3 +56,12 @@ mes_reservations:
   active: "Active"
   annulee: "Cancelled"
   annuler: "Cancel my booking"
+
+compte:
+  modifie: "Your account information has been updated."
+  titre: "My account"
+  description: "Edit my personal information"
+  nom: "Last name"
+  prenom: "First name"
+  email: "Email address"
+  enregistrer: "Save changes"

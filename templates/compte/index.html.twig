@@ -1,21 +1,28 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon compte{% endblock %}
+{% block title %}{{ 'compte.titre'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container my-4">
-        <h1>Mon compte</h1>
+        <h1>{{ 'compte.titre'|trans }}</h1>
 
-        <p>Modifier mes informations personnelles</p>
+        <p>{{ 'compte.description'|trans }}</p>
 
         {{ form_start(form) }}
 
-            {{ form_row(form.nom) }}
-            {{ form_row(form.prenom) }}
-            {{ form_row(form.email) }}
+            {{ form_row(form.nom, {
+                label: 'compte.nom'|trans
+            }) }}
+            {{ form_row(form.prenom, {
+                label: 'compte.prenom'|trans
+            }) }}
+            {{ form_row(form.email, {
+                label: 'compte.email'|trans
+            }) }}
 
             <button type="submit" class="btn btn-primary">
-                Enregistrer les modifications
+                {{ 'compte.enregistrer'|trans }}
             </button>
 
         {{ form_end(form) }}

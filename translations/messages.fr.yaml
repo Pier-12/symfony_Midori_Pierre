@@ -38,9 +38,6 @@ flash:
     annulation_succes: "Votre réservation a été annulée."
     annulation_echec: "Impossible d'annuler la réservation. Jeton de sécurité invalide."
 
-compte:
-  modifie: "Vos informations ont été modifiées."
-
 reservation:
   titre: "Réserver des places"
   places_disponibles: "Places disponibles"
@@ -62,3 +59,12 @@ mes_reservations:
   active: "Active"
   annulee: "Annulée"
   annuler: "Annuler ma réservation"
+
+compte:
+  modifie: "Vos informations ont été modifiées."
+  titre: "Mon compte"
+  description: "Modifier mes informations personnelles"
+  nom: "Nom"
+  prenom: "Prénom"
+  email: "Adresse e-mail"
+  enregistrer: "Enregistrer les modifications"

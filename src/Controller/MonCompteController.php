@@ -27,7 +27,7 @@ class MonCompteController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            $this->addFlash('success', 'Vos informations ont été modifiées.');
+            $this->addFlash('success', 'flash.compte.modifie');
 
             return $this->redirectToRoute('app_mon_compte');
         }
