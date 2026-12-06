@@ -16,6 +16,23 @@ class ReservationRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Reservation::class);
     }
+    /**
+     * Réservations d'un événement avec leur utilisateur, de la plus récente à la plus ancienne.
+     *
+     * @return Reservation[]
+     */
+    public function findByEvenement(Evenement $evenement): array
+    {
+        return $this->createQueryBuilder('r')
+            // Charge l'utilisateur dans la même requête pour éviter une requête par ligne
+            ->innerJoin('r.utilisateur', 'u')
+            ->addSelect('u')
+            ->andWhere('r.evenement = :evenement')
+            ->setParameter('evenement', $evenement)
+            ->orderBy('r.dateReservation', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 
 //    /**
 //     * @return Reservation[] Returns an array of Reservation objects
