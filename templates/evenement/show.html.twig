@@ -1,50 +1,47 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ evenement.titre }}{% endblock %}
 
 {% block body %}
-    <div class="container my-4">
+    <a href="{{ path('app_accueil') }}" class="btn btn-secondary mb-4">
+        {{ 'evenement.retour'|trans }}
+    </a>
 
-        <a href="{{ path('app_accueil') }}" class="btn btn-secondary mb-3">
-            {{ 'evenement.retour'|trans }}
-        </a>
-
-        <h1>{{ evenement.titre }}</h1>
-
+    <article class="card detail-evenement">
         {% if evenement.affiche %}
-            {# Même vignette que sur l'accueil, ratio 4/3 et largeur plafonnée #}
             <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
                  alt="{{ 'evenement.affiche_alt'|trans }} {{ evenement.titre }}"
-                 class="img-fluid rounded mb-3"
-                 style="width: 100%; max-width: 400px; aspect-ratio: 4 / 3; object-fit: cover;">
+                 class="affiche">
         {% endif %}
 
-        <p>{{ evenement.description }}</p>
+        <div class="card-body">
+            <span class="badge-categorie">{{ evenement.categorie.nom }}</span>
 
-        <p>
-            <strong>{{ 'evenement.date'|trans }} :</strong>
-            {{ evenement.dateEvenement|date('d/m/Y H:i') }}
-        </p>
+            <h1>{{ evenement.titre }}</h1>
 
-        <p><strong>{{ 'evenement.lieu'|trans }} :</strong> {{ evenement.lieu }}</p>
+            <p>{{ evenement.description }}</p>
 
-        <p><strong>{{ 'evenement.prix'|trans }} :</strong> {{ evenement.prix }} €</p>
+            <ul class="infos">
+                <li><strong>{{ 'evenement.date'|trans }} :</strong> {{ evenement.dateEvenement|date('d/m/Y H:i') }}</li>
+                <li><strong>{{ 'evenement.lieu'|trans }} :</strong> {{ evenement.lieu }}</li>
+                <li><strong>{{ 'evenement.prix'|trans }} :</strong> {{ evenement.prix }} €</li>
+            </ul>
+        </div>
 
-        <p><strong>{{ 'evenement.categorie'|trans }} :</strong> {{ evenement.categorie.nom }}</p>
+        <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-3 p-4"
+             style="background:#fafbfd">
+            {# Message pluriel ICU : aucune place, une place ou plusieurs #}
+            <p class="places">{{ 'restantes'|trans({'count': placesRestantes}, 'places+intl-icu') }}</p>
 
-        {# Message pluriel ICU : aucune place, une place ou plusieurs #}
-        <p>{{ 'restantes'|trans({'count': placesRestantes}, 'places+intl-icu') }}</p>
-
-        {% if app.user %}
-            <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
-               class="btn btn-success mt-3">
-                {{ 'evenement.reserver'|trans }}
-            </a>
-        {% else %}
-            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
-                {{ 'evenement.connectez_vous'|trans }}
-            </a>
-        {% endif %}
-    </div>
+            {% if app.user %}
+                <a href="{{ path('app_reservation_new', {id: evenement.id}) }}" class="btn btn-success">
+                    {{ 'evenement.reserver'|trans }}
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-primary">
+                    {{ 'evenement.connectez_vous'|trans }}
+                </a>
+            {% endif %}
+        </div>
+    </article>
 {% endblock %}

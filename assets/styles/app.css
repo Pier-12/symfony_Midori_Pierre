@@ -1,107 +1,704 @@
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+:root {
+    --c-navy: #0f1f3d;
+    --c-navy-2: #1c3566;
+    --c-primary: #2457d6;
+    --c-primary-dark: #1b44ad;
+    --c-primary-soft: #e8eefc;
+    --c-success: #15803d;
+    --c-success-dark: #116632;
+    --c-bg: #f3f5f9;
+    --c-surface: #ffffff;
+    --c-text: #1f2937;
+    --c-muted: #6b7280;
+    --c-border: #e5e7eb;
 
-/* Style général */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-sm:
+        0 1px 2px rgba(15, 31, 61, 0.06), 0 1px 3px rgba(15, 31, 61, 0.08);
+    --shadow-md: 0 8px 24px rgba(15, 31, 61, 0.1);
+    --transition: 0.2s ease;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 body {
-    background-color: lightblue;
-    color: #333333;
-    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Titres */
-h1, h2, h3 {
-    color: #263445;
-    margin-bottom: 20px;
+main {
+    flex: 1;
 }
 
-/* Contenu principal */
+h1,
+h2,
+h3 {
+    color: var(--c-navy);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 28px;
+}
+
+/* Petit trait d'accent sous les titres de page */
+h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: var(--c-primary);
+}
+
+.text-center h1::after {
+    margin-inline: auto;
+}
+
+a {
+    color: var(--c-primary);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--c-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 .container {
     padding-top: 20px;
     padding-bottom: 20px;
 }
 
-/* Cartes des événements */
-.card {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 20px;
-}
-
-/* Images */
-.card img {
-    border-radius: 6px;
-}
-
-/* Boutons */
-.btn {
-    border-radius: 5px;
-    padding: 8px 15px;
-}
-
-/* Formulaires */
-form label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-}
-
-form input,
-form select,
-form textarea {
-    width: 100%;
-    padding: 9px;
-    margin-bottom: 15px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
-    box-sizing: border-box;
-}
-
-/* Messages */
-.alert {
-    border-radius: 5px;
-    padding: 12px;
-    margin-bottom: 15px;
-}
-
-
-/* Barre de navigation */
+/* ==========================================================================
+   Barre de navigation
+   ========================================================================== */
 .navbar-site {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
-    padding: 15px 25px;
-    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: linear-gradient(135deg, var(--c-navy), var(--c-navy-2));
+    box-shadow: 0 2px 12px rgba(15, 31, 61, 0.25);
+    padding: 0 24px;
+    margin-bottom: 24px;
 }
-
 
 .navbar-contenu {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 5px;
-    width: 100%;
-    white-space: nowrap;
+    gap: 16px;
+    max-width: 1600px;
+    margin: 0 auto;
+    min-height: 64px;
+    padding: 8px 0;
+}
+
+/* Liens de gauche : peuvent passer à la ligne entre eux, sans toucher au groupe de droite */
+.navbar-liens {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
 }
 
 .navbar-contenu a {
-    color: #344054;
+    color: rgba(255, 255, 255, 0.82);
     text-decoration: none;
-    padding: 8px 9px;
-    border-radius: 6px;
-    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
-    flex-shrink: 0;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
 }
 
 .navbar-contenu a:hover {
-    background-color: #eef1f5;
-    color: #1d3557;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }
 
+.navbar-contenu .navbar-marque {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-right: 16px;
+    padding-left: 0;
+}
+
+.navbar-contenu .navbar-marque::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: #6ea0ff;
+    box-shadow: 0 0 0 4px rgba(110, 160, 255, 0.25);
+}
+
+.navbar-droite {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+/* Bouton d'inscription mis en avant */
+.navbar-contenu a.navbar-cta {
+    background-color: #ffffff;
+    color: var(--c-navy);
+    font-weight: 600;
+}
+
+.navbar-contenu a.navbar-cta:hover {
+    background-color: var(--c-primary-soft);
+    color: var(--c-navy);
+}
 
 /* Boutons de langue */
 .navbar-contenu a[href*="/change-langue/"] {
-    background-color: #f0f2f5;
-    font-weight: bold;
-    padding: 8px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+}
+
+/* ==========================================================================
+   Bandeau d'accueil (titre + filtre)
+   ========================================================================== */
+.bandeau {
+    background: linear-gradient(
+        135deg,
+        var(--c-navy),
+        var(--c-navy-2) 60%,
+        var(--c-primary)
+    );
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-md);
+}
+
+.bandeau h1 {
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+.bandeau h1::after {
+    background: #6ea0ff;
+}
+
+.bandeau .filtre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bandeau .filtre label {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.bandeau .filtre select {
+    width: auto;
+    min-width: 220px;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Cartes
+   ========================================================================== */
+.card {
+    background-color: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition:
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.carte-evenement:hover {
+    transform: translateY(-3px);
+}
+
+.carte-evenement .affiche {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
+
+.carte-evenement .card-body {
+    padding: 22px;
+}
+
+.carte-evenement h2 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.carte-evenement .description {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.badge-categorie {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.infos {
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.infos li {
+    padding: 8px 0;
+    border-top: 1px solid #eef0f5;
+    font-size: 0.92rem;
+    color: var(--c-muted);
+}
+
+.infos strong {
+    color: var(--c-text);
+    font-weight: 600;
+}
+
+.carte-evenement .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fafbfd;
+    border-top: 1px solid #eef0f5;
+    padding: 16px 22px;
+}
+
+.places {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--c-success);
+}
+
+/* Page détail d'un événement */
+.detail-evenement .affiche {
+    width: 100%;
+    max-height: 380px;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-evenement .card-body {
+    padding: 32px;
+}
+
+/* ==========================================================================
+   Boutons
+   ========================================================================== */
+.btn {
+    border-radius: var(--radius-sm);
+    padding: 9px 18px;
+    font-weight: 600;
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--c-primary);
+    --bs-btn-border-color: var(--c-primary);
+    --bs-btn-hover-bg: var(--c-primary-dark);
+    --bs-btn-hover-border-color: var(--c-primary-dark);
+    --bs-btn-active-bg: var(--c-primary-dark);
+    --bs-btn-active-border-color: var(--c-primary-dark);
+    --bs-btn-disabled-bg: var(--c-primary);
+    --bs-btn-disabled-border-color: var(--c-primary);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--c-success);
+    --bs-btn-border-color: var(--c-success);
+    --bs-btn-hover-bg: var(--c-success-dark);
+    --bs-btn-hover-border-color: var(--c-success-dark);
+    --bs-btn-active-bg: var(--c-success-dark);
+    --bs-btn-active-border-color: var(--c-success-dark);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--c-navy);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--c-border);
+    --bs-btn-hover-color: var(--c-navy);
+    --bs-btn-hover-bg: #f1f4f9;
+    --bs-btn-hover-border-color: #d5dbe6;
+    --bs-btn-active-color: var(--c-navy);
+    --bs-btn-active-bg: #e8ecf3;
+    --bs-btn-active-border-color: #d5dbe6;
+}
+
+/* Boutons sans variante Bootstrap (formulaires Symfony, filtre) : style principal */
+.btn:not([class*="btn-"]),
+form button:not(.btn):not(.btn-close) {
+    background-color: var(--c-primary);
+    border: 1px solid var(--c-primary);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    padding: 9px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+.btn:not([class*="btn-"]):hover,
+form button:not(.btn):not(.btn-close):hover {
+    background-color: var(--c-primary-dark);
+    border-color: var(--c-primary-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Bouton de suppression (admin) : discret, rouge au survol */
+form[action*="delete"] .btn {
+    background-color: #ffffff;
+    border: 1px solid #f1b4b4;
+    color: #b42318;
+}
+
+form[action*="delete"] .btn:hover {
+    background-color: #b42318;
+    border-color: #b42318;
+    color: #ffffff;
+}
+
+/* Liens d'action directs sous les titres des pages admin */
+main > a:not(.btn) {
+    display: inline-block;
+    margin: 4px 8px 4px 0;
+    padding: 8px 16px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    color: var(--c-navy);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+}
+
+main > a:not(.btn):hover {
+    background: var(--c-primary-soft);
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+}
+
+/* ==========================================================================
+   Formulaires
+   ========================================================================== */
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--c-navy);
+}
+
+form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d0d5dd;
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    font: inherit;
+    color: var(--c-text);
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.15);
+}
+
+/* Cases à cocher : libellé sur la même ligne */
+form input[type="checkbox"],
+form input[type="radio"] {
+    margin-right: 8px;
+    accent-color: var(--c-primary);
+}
+
+form div:has(> input[type="checkbox"]) label,
+form div:has(> input[type="radio"]) label {
+    display: inline;
+    font-weight: 400;
+}
+
+/* Erreurs de validation Symfony */
+form ul {
+    margin: -10px 0 16px;
+    padding: 0;
+    list-style: none;
+    color: #b42318;
+    font-size: 0.85rem;
+}
+
+/* Les formulaires Symfony deviennent des cartes */
+main form[name],
+.page-auth form {
+    max-width: 640px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Connexion / inscription
+   ========================================================================== */
+.page-auth {
+    max-width: 460px;
+    margin: 24px auto;
+}
+
+.page-auth h1 {
+    text-align: center;
+}
+
+.page-auth h1::after {
+    margin-inline: auto;
+}
+
+.page-auth form {
+    max-width: none;
+}
+
+.page-auth form .btn,
+.page-auth form button {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   Tableaux
+   ========================================================================== */
+.table {
+    --bs-table-bg: var(--c-surface);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: var(--c-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--c-border);
+    padding: 14px 16px;
+}
+
+.table td,
+.table tbody th {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.table tbody tr:hover {
+    --bs-table-bg: #f8faff;
+}
+
+.table td a {
+    margin-right: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.table td a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Messages
+   ========================================================================== */
+.alert {
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Pied de page
+   ========================================================================== */
+.pied-site {
+    margin-top: 40px;
+    padding: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--c-muted);
+    border-top: 1px solid var(--c-border);
+    background: var(--c-surface);
+}
+
+/* ==========================================================================
+   Écrans moyens : liens de la navbar resserrés pour tenir sur une ligne
+   ========================================================================== */
+@media (max-width: 1400px) {
+    .navbar-site {
+        padding: 0 16px;
+    }
+
+    .navbar-contenu {
+        gap: 8px;
+    }
+
+    .navbar-liens {
+        gap: 0;
+    }
+
+    .navbar-contenu a {
+        padding: 8px 8px;
+        font-size: 13px;
+    }
+
+    .navbar-contenu .navbar-marque {
+        font-size: 18px;
+        margin-right: 8px;
+    }
+}
+
+/* ==========================================================================
+   Mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .navbar-site {
+        padding: 0 14px;
+    }
+
+    .navbar-contenu {
+        flex-wrap: wrap;
+    }
+
+    .navbar-droite {
+        margin-left: 0;
+    }
+
+    .bandeau {
+        padding: 24px 20px;
+    }
+
+    .bandeau .filtre select {
+        width: 100%;
+    }
+
+    main form[name],
+    .page-auth form,
+    .detail-evenement .card-body {
+        padding: 22px;
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+    }
 }

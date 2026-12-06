@@ -1,62 +1,68 @@
 <nav class="navbar-site">
     <div class="navbar-contenu">
-        <a href="{{ path('app_accueil') }}">
-            {{ 'navbar.accueil'|trans }}
-        </a>
 
-        <a href="{{ path('app_evenements') }}">
-            {{ 'navbar.evenements'|trans }}
-        </a>
-
-        {# Liens réservés aux connectés #}
-        {% if is_granted('ROLE_USER') %}
-            <a href="{{ path('app_mon_compte') }}">
-                {{ 'navbar.mon_compte'|trans }}
+        {# Partie gauche : marque et liens #}
+        <div class="navbar-liens">
+            <a href="{{ path('app_accueil') }}" class="navbar-marque">
+                {{ 'site.titre'|trans({}, 'messages') }}
             </a>
 
-            <a href="{{ path('app_mes_reservations') }}">
-                {{ 'navbar.mes_reservations'|trans }}
-            </a>
-        {% endif %}
-
-        {# Liens réservés aux administrateurs, le super admin les hérite #}
-        {% if is_granted('ROLE_ADMIN') %}
-            <a href="{{ path('app_admin_evenement_index') }}">
-                {{ 'navbar.admin_evenements'|trans }}
+            <a href="{{ path('app_evenements') }}">
+                {{ 'navbar.evenements'|trans }}
             </a>
 
-            <a href="{{ path('app_admin_categorie_index') }}">
-                {{ 'navbar.admin_categories'|trans }}
-            </a>
-        {% endif %}
+            {# Liens réservés aux connectés #}
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('app_mon_compte') }}">
+                    {{ 'navbar.mon_compte'|trans }}
+                </a>
 
-        {# Liens réservés au super admin #}
-        {% if is_granted('ROLE_SUPER_ADMIN') %}
-            <a href="{{ path('app_super_admin_evenements_complets') }}">
-                {{ 'navbar.complets'|trans }}
-            </a>
+                <a href="{{ path('app_mes_reservations') }}">
+                    {{ 'navbar.mes_reservations'|trans }}
+                </a>
+            {% endif %}
 
-            <a href="{{ path('app_super_admin_inscrits') }}">
-                {{ 'navbar.inscrits'|trans }}
-            </a>
-        {% endif %}
+            {# Liens réservés aux administrateurs, le super admin les hérite #}
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_admin_evenement_index') }}">
+                    {{ 'navbar.admin_evenements'|trans }}
+                </a>
 
-        {# Déconnexion pour un connecté, connexion et inscription pour un visiteur #}
-        {% if is_granted('ROLE_USER') %}
-            <a href="{{ path('app_logout') }}">
-                {{ 'navbar.deconnexion'|trans }}
-            </a>
-        {% else %}
-            <a href="{{ path('app_login') }}">
-                {{ 'navbar.connexion'|trans }}
-            </a>
+                <a href="{{ path('app_admin_categorie_index') }}">
+                    {{ 'navbar.admin_categories'|trans }}
+                </a>
+            {% endif %}
 
-            <a href="{{ path('app_register') }}">
-                {{ 'navbar.inscription'|trans }}
-            </a>
-        {% endif %}
+            {# Liens réservés au super admin #}
+            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                <a href="{{ path('app_super_admin_evenements_complets') }}">
+                    {{ 'navbar.complets'|trans }}
+                </a>
 
-        <a href="{{ path('app_change_langue', {_locale: 'fr'}) }}">FR</a>
-        <a href="{{ path('app_change_langue', {_locale: 'en'}) }}">EN</a>
+                <a href="{{ path('app_super_admin_inscrits') }}">
+                    {{ 'navbar.inscrits'|trans }}
+                </a>
+            {% endif %}
+        </div>
+
+        {# Partie droite : connexion / déconnexion et langues #}
+        <div class="navbar-droite">
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('app_logout') }}">
+                    {{ 'navbar.deconnexion'|trans }}
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}">
+                    {{ 'navbar.connexion'|trans }}
+                </a>
+
+                <a href="{{ path('app_register') }}" class="navbar-cta">
+                    {{ 'navbar.inscription'|trans }}
+                </a>
+            {% endif %}
+
+            <a href="{{ path('app_change_langue', {_locale: 'fr'}) }}">FR</a>
+            <a href="{{ path('app_change_langue', {_locale: 'en'}) }}">EN</a>
+        </div>
     </div>
 </nav>
