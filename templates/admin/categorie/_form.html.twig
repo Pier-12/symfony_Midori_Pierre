@@ -1,4 +1,7 @@
+{% trans_default_domain 'admin' %}
+
 {{ form_start(form) }}
     {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+    {# Libellé transmis par new et edit, texte traduit par défaut sinon #}
+    <button class="btn">{{ button_label|default('categorie.enregistrer'|trans) }}</button>
 {{ form_end(form) }}

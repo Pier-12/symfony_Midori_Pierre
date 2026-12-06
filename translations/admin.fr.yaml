@@ -1,5 +1,16 @@
 categorie:
     nom: "Nom"
+    retour: "Retour à la liste"
+    supprimer: "Supprimer"
+    enregistrer: "Enregistrer"
+    mettre_a_jour: "Mettre à jour"
+    confirmer_suppression: "Voulez-vous vraiment supprimer cette catégorie ?"
+    new:
+        titre: "Créer une catégorie"
+    edit:
+        titre: "Modifier la catégorie"
+    show:
+        titre: "Détail de la catégorie"
     index:
         titre: "Catégories"
         id: "Id"
@@ -55,3 +66,24 @@ evenement:
         titre: "Modifier l'événement"
     show:
         titre: "Détail de l'événement"
+super_admin:
+    voir_reservations: "Voir les réservations"
+    evenements_complets:
+        titre: "Événements complets"
+        aucun: "Aucun événement complet pour le moment."
+    reservations:
+        titre: "Réservations de l'événement"
+        utilisateur: "Utilisateur"
+        places: "Places réservées"
+        date: "Date de réservation"
+        etat: "État"
+        active: "Active"
+        annulee: "Annulée"
+        aucune: "Aucune réservation pour cet événement."
+    inscrits:
+        titre: "Inscrits aujourd'hui"
+        nom: "Nom"
+        prenom: "Prénom"
+        email: "Email"
+        heure: "Heure d'inscription"
+        aucun: "Aucun inscrit aujourd'hui."

@@ -1,5 +1,16 @@
 categorie:
     nom: "Name"
+    retour: "Back to list"
+    supprimer: "Delete"
+    enregistrer: "Save"
+    mettre_a_jour: "Update"
+    confirmer_suppression: "Are you sure you want to delete this category?"
+    new:
+        titre: "Create a category"
+    edit:
+        titre: "Edit the category"
+    show:
+        titre: "Category details"
     index:
         titre: "Categories"
         id: "Id"
@@ -55,3 +66,24 @@ evenement:
         titre: "Edit the event"
     show:
         titre: "Event details"
+super_admin:
+    voir_reservations: "View bookings"
+    evenements_complets:
+        titre: "Sold out events"
+        aucun: "No sold out events at the moment."
+    reservations:
+        titre: "Bookings for the event"
+        utilisateur: "User"
+        places: "Seats booked"
+        date: "Booking date"
+        etat: "Status"
+        active: "Active"
+        annulee: "Cancelled"
+        aucune: "No bookings for this event."
+    inscrits:
+        titre: "Registered today"
+        nom: "Last name"
+        prenom: "First name"
+        email: "Email"
+        heure: "Registration time"
+        aucun: "Nobody registered today."

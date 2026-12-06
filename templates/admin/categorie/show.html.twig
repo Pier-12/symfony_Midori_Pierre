@@ -1,26 +1,27 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
 
-{% block title %}Categorie{% endblock %}
+{% block title %}{{ 'categorie.show.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Categorie</h1>
+    <h1>{{ categorie.nom }}</h1>
 
     <table class="table">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th>{{ 'categorie.index.id'|trans }}</th>
                 <td>{{ categorie.id }}</td>
             </tr>
             <tr>
-                <th>Nom</th>
+                <th>{{ 'categorie.nom'|trans }}</th>
                 <td>{{ categorie.nom }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_admin_categorie_index') }}">back to list</a>
+    <a href="{{ path('app_admin_categorie_index') }}">{{ 'categorie.retour'|trans }}</a>
 
-    <a href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}">edit</a>
+    <a href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}">{{ 'categorie.index.modifier'|trans }}</a>
 
     {{ include('admin/categorie/_delete_form.html.twig') }}
 {% endblock %}
