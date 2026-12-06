@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+        <h1>Mon compte</h1>
+
+        <p>Modifier mes informations personnelles</p>
+
+        {{ form_start(form) }}
+
+            {{ form_row(form.nom) }}
+            {{ form_row(form.prenom) }}
+            {{ form_row(form.email) }}
+
+            <button type="submit" class="btn btn-primary">
+                Enregistrer les modifications
+            </button>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

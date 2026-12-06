@@ -1,0 +1,46 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }}{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+
+        <a href="{{ path('app_accueil') }}" class="btn btn-secondary mb-3">
+            Retour aux événements
+        </a>
+
+        <h1>{{ evenement.titre }}</h1>
+
+        {% if evenement.affiche %}
+            <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
+                 alt="Affiche de {{ evenement.titre }}"
+                 class="img-fluid mb-3">
+        {% endif %}
+
+        <p>{{ evenement.description }}</p>
+
+        <p><strong>Date :</strong>
+            {{ evenement.dateEvenement|date('d/m/Y à H:i') }}
+        </p>
+
+        <p><strong>Lieu :</strong> {{ evenement.lieu }}</p>
+
+        <p><strong>Prix :</strong> {{ evenement.prix }} €</p>
+
+        <p><strong>Catégorie :</strong> {{ evenement.categorie.nom }}</p>
+
+        <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
+
+        {% if app.user %}
+        <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
+        class="btn btn-success mt-3">
+            Réserver des places
+        </a>
+        {% else %}
+        <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
+            Connectez-vous pour réserver
+        </a>
+        {% endif %}
+    </div>
+{% endblock %}

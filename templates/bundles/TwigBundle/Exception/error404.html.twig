@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{'erreur.404.titre'|trans}}{% endblock %}
+
+{% block body %}
+    <div class="text-center my-5">
+        <h1>404</h1>
+        <h2>{{ 'erreur.404.titre'|trans }}</h2>
+
+        <p>{{ 'erreur.404.message'|trans }}</p>
+
+        <a href="{{path('app_accueil')}}" class="btn btn-primary">
+            {{ 'erreur.accueil'|trans }}
+        </a>
+    </div>
+{% endblock %}

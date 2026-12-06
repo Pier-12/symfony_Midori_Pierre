@@ -6,6 +6,7 @@ use App\Entity\Reservation;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Evenement;
+use App\Entity\Utilisateur;
 
 /**
  * @extends ServiceEntityRepository<Reservation>
@@ -29,6 +30,27 @@ class ReservationRepository extends ServiceEntityRepository
             ->addSelect('u')
             ->andWhere('r.evenement = :evenement')
             ->setParameter('evenement', $evenement)
+            ->orderBy('r.dateReservation', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function compterPlacesReservees(Evenement $evenement): int
+    {
+        return (int) $this->createQueryBuilder('r')
+            ->select('SUM(r.nombrePlaces)')
+            ->andWhere('r.evenement = :evenement')
+            ->andWhere('r.etat = true')
+            ->setParameter('evenement', $evenement)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function findByUtilisateur(utilisateur $utilisateur): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.utilisateur = :utilisateur')
+            ->setParameter('utilisateur', $utilisateur)
             ->orderBy('r.dateReservation', 'DESC')
             ->getQuery()
             ->getResult();

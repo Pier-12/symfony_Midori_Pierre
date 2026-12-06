@@ -4,6 +4,8 @@ navbar:
   connexion: "Login"
   inscription: "Register"
   deconnexion: "Logout"
+  mon_compte: "My account"
+  mes_reservations: "My bookings"
 
 accueil:
   titre: "Upcoming events"
@@ -16,3 +18,27 @@ accueil:
   categorie: "Category"
   affiche: "Poster of"
   aucun_evenement: "No upcoming events at the moment."
+
+erreur:
+  accueil: "Back to home"
+  403:
+    titre: "Access denied"
+    message: "You are not allowed to access this page."
+  404:
+    titre: "Page not found"
+    message: "The page you are looking for does not exist."
+  500:
+    titre: "Server error"
+    message: "An unexpected error occurred."
+
+flash:
+  reservation:
+    places_insuffisantes: "There are not enough seats available."
+    succes: "Your reservation has been saved."
+
+reservation:
+  titre: "Book seats"
+  places_disponibles: "Available seats"
+  nombre_places: "Number of seats"
+  confirmer: "Confirm booking"
+  retour: "Back to event"
