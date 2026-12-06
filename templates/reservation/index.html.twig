@@ -1,13 +1,14 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes réservations{% endblock %}
+{% block title %}{{ 'mes_reservations.titre'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container my-4">
-        <h1>Mes réservations</h1>
+        <h1>{{ 'mes_reservations.titre'|trans }}</h1>
 
         {% if reservations is empty %}
-            <p>Vous n'avez aucune réservation pour le moment.</p>
+            <p>{{ 'mes_reservations.aucune'|trans }}</p>
         {% else %}
             {% for reservation in reservations %}
                 <div class="card mb-3">
@@ -15,40 +16,40 @@
                         <h2>{{ reservation.evenement.titre }}</h2>
 
                         <p>
-                            Date de l'événement :
+                            {{ 'mes_reservations.date_evenement'|trans }} :
                             {{ reservation.evenement.dateEvenement|date('d/m/Y à H:i') }}
                         </p>
 
                         <p>
-                            Nombre de places :
+                            {{ 'mes_reservations.nombre_places'|trans }} :
                             {{ reservation.nombrePlaces }}
                         </p>
 
                         <p>
-                            Prix total :
+                            {{ 'mes_reservations.prix_total'|trans }} :
                             {{ (reservation.nombrePlaces * reservation.evenement.prix)|number_format(2, ',', ' ') }} €
                         </p>
 
                         <p>
-                            Date de réservation :
+                            {{ 'mes_reservations.date_reservation'|trans }} :
                             {{ reservation.dateReservation|date('d/m/Y à H:i') }}
                         </p>
 
                         <p>
-                            Statut :
+                            {{ 'mes_reservations.statut'|trans }} :
                             {% if reservation.etat %}
-                                Active
+                                {{ 'mes_reservations.active'|trans }}
                             {% else %}
-                                Annulée
+                                {{ 'mes_reservations.annulee'|trans }}
                             {% endif %}
                         </p>
 
                         {% if reservation.etat and reservation.evenement.dateEvenement > date() %}
-                            <form method="post" action="{{path('app_reservation_cancel', {id: reservation.id}) }}">
-                                <input type="hidden" name="_token" value="{{csrf_token('annuler' ~ reservation.id) }}">
+                            <form method="post" action="{{ path('app_reservation_cancel', {id: reservation.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
 
                                 <button type="submit" class="btn btn-danger">
-                                    Annuler ma reseravation
+                                    {{ 'mes_reservations.annuler'|trans }}
                                 </button>
                             </form>
                         {% endif %}

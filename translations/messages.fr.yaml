@@ -35,6 +35,11 @@ flash:
   reservation:
     places_insuffisantes: "Il ne reste pas assez de places disponibles."
     succes: "Votre réservation a été enregistrée."
+    annulation_succes: "Votre réservation a été annulée."
+    annulation_echec: "Impossible d'annuler la réservation. Jeton de sécurité invalide."
+
+compte:
+  modifie: "Vos informations ont été modifiées."
 
 reservation:
   titre: "Réserver des places"
@@ -42,3 +47,18 @@ reservation:
   nombre_places: "Nombre de places"
   confirmer: "Confirmer la réservation"
   retour: "Retour à l'événement"
+
+  annulation_succes: "Votre réservation a été annulée."
+  annulation_echec: "Impossible d'annuler la réservation. Jeton de sécurité invalide."
+
+mes_reservations:
+  titre: "Mes réservations"
+  aucune: "Vous n'avez aucune réservation pour le moment."
+  date_evenement: "Date de l'événement"
+  nombre_places: "Nombre de places"
+  prix_total: "Prix total"
+  date_reservation: "Date de réservation"
+  statut: "Statut"
+  active: "Active"
+  annulee: "Annulée"
+  annuler: "Annuler ma réservation"

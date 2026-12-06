@@ -41,10 +41,14 @@ class MesReservationsController extends AbstractController
         }
 
         // verifie le jeton CSRF
-        if ($this->isCsrfTokenValid('annuler' .$reservation->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('annuler' . $reservation->getId(), $request->request->get('_token'))) {
             $reservation->setEtat(false);
             $entityManager->flush();
-        }
+
+            $this->addFlash('success', 'flash.reservation.annulation_succes');
+        } else {
+            $this->addFlash('error', 'flash.reservation.annulation_echec');
+    }
 
         return $this->redirectToRoute('app_mes_reservations');
     }

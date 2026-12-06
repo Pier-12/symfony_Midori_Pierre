@@ -35,6 +35,11 @@ flash:
   reservation:
     places_insuffisantes: "There are not enough seats available."
     succes: "Your reservation has been saved."
+    annulation_succes: "Your booking has been cancelled."
+    annulation_echec: "Unable to cancel the booking. Invalid security token."
+
+  compte:
+    modifie: "Your account information has been updated."
 
 reservation:
   titre: "Book seats"
@@ -42,3 +47,15 @@ reservation:
   nombre_places: "Number of seats"
   confirmer: "Confirm booking"
   retour: "Back to event"
+
+mes_reservations:
+  titre: "My bookings"
+  aucune: "You don't have any bookings yet."
+  date_evenement: "Event date"
+  nombre_places: "Number of seats"
+  prix_total: "Total price"
+  date_reservation: "Booking date"
+  statut: "Status"
+  active: "Active"
+  annulee: "Cancelled"
+  annuler: "Cancel my booking"
