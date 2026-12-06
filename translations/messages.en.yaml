@@ -98,3 +98,5 @@ inscription:
     mot_de_passe: "Password"
     conditions: "I agree to the terms"
     bouton: "Sign up"
+site:
+    titre: "Ticketing"
