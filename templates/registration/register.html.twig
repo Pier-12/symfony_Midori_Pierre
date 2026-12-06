@@ -1,32 +1,33 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ 'inscription.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>{{ 'inscription.titre'|trans }}</h1>
+    <div class="page-auth">
+        <h1>{{ 'inscription.titre'|trans }}</h1>
 
-    {{ form_errors(registrationForm) }}
+        {{ form_errors(registrationForm) }}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.nom, {
-            label: 'inscription.nom'|trans
-        }) }}
-        {{ form_row(registrationForm.prenom, {
-            label: 'inscription.prenom'|trans
-        }) }}
-        {{ form_row(registrationForm.email, {
-            label: 'inscription.email'|trans
-        }) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'inscription.mot_de_passe'|trans
-        }) }}
-        {{ form_row(registrationForm.agreeTerms, {
-            label: 'inscription.conditions'|trans
-        }) }}
+        {{ form_start(registrationForm) }}
+            {{ form_row(registrationForm.nom, {
+                label: 'inscription.nom'|trans
+            }) }}
+            {{ form_row(registrationForm.prenom, {
+                label: 'inscription.prenom'|trans
+            }) }}
+            {{ form_row(registrationForm.email, {
+                label: 'inscription.email'|trans
+            }) }}
+            {{ form_row(registrationForm.plainPassword, {
+                label: 'inscription.mot_de_passe'|trans
+            }) }}
+            {{ form_row(registrationForm.agreeTerms, {
+                label: 'inscription.conditions'|trans
+            }) }}
 
-        <button type="submit" class="btn">
-            {{ 'inscription.bouton'|trans }}
-        </button>
-    {{ form_end(registrationForm) }}
+            <button type="submit" class="btn btn-primary">
+                {{ 'inscription.bouton'|trans }}
+            </button>
+        {{ form_end(registrationForm) }}
+    </div>
 {% endblock %}

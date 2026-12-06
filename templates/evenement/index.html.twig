@@ -1,56 +1,54 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ 'navbar.evenements'|trans }}{% endblock %}
 
 {% block body %}
-    <div class="container my-4">
-        <h1>{{ 'navbar.evenements'|trans }}</h1>
+    <h1>{{ 'navbar.evenements'|trans }}</h1>
 
-        <div class="row">
-            {% for evenement in evenements %}
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100 p-3">
+    <div class="row g-4">
+        {% for evenement in evenements %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card carte-evenement h-100">
+
+                    {% if evenement.affiche %}
+                        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
+                             alt="{{ evenement.titre }}"
+                             class="affiche">
+                    {% endif %}
+
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge-categorie">{{ evenement.categorie.nom }}</span>
 
                         <h2>{{ evenement.titre }}</h2>
 
-                        {% if evenement.affiche %}
-                            <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}"
-                                 alt="{{ evenement.titre }}"
-                                 class="img-fluid rounded mb-3"
-                                 style="width: 100%; max-width: 400px; aspect-ratio: 4 / 3; object-fit: cover;">
-                        {% endif %}
+                        <p class="description">{{ evenement.description }}</p>
 
-                        <p>{{ evenement.description }}</p>
+                        <ul class="infos mt-auto">
+                            <li><strong>{{ 'evenement.date'|trans }} :</strong> {{ evenement.dateEvenement|date('d/m/Y H:i') }}</li>
+                            <li><strong>{{ 'evenement.lieu'|trans }} :</strong> {{ evenement.lieu }}</li>
+                            <li><strong>{{ 'evenement.prix'|trans }} :</strong> {{ evenement.prix }} €</li>
+                        </ul>
+                    </div>
 
-                        <p><strong>{{ 'evenement.date'|trans }} :</strong>
-                            {{ evenement.dateEvenement|date('d/m/Y H:i') }}
-                        </p>
-
-                        <p><strong>{{ 'evenement.lieu'|trans }} :</strong> {{ evenement.lieu }}</p>
-
-                        <p><strong>{{ 'evenement.prix'|trans }} :</strong> {{ evenement.prix }} €</p>
-
-                        <p><strong>{{ 'evenement.categorie'|trans }} :</strong> {{ evenement.categorie.nom }}</p>
-
-                        <p>{{ 'restantes'|trans({'count': placesRestantes[evenement.id]}, 'places+intl-icu') }}</p>
+                    <div class="card-footer">
+                        <p class="places">{{ 'restantes'|trans({'count': placesRestantes[evenement.id]}, 'places+intl-icu') }}</p>
 
                         {% if app.user %}
                             <a href="{{ path('app_reservation_new', {id: evenement.id}) }}"
-                               class="btn btn-success mt-3">
+                               class="btn btn-success">
                                 {{ 'evenement.reserver'|trans }}
                             </a>
                         {% else %}
-                            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">
+                            <a href="{{ path('app_login') }}" class="btn btn-primary">
                                 {{ 'evenement.connectez_vous'|trans }}
                             </a>
                         {% endif %}
-
                     </div>
-                </div>
-            {% else %}
-                <p>{{ 'accueil.aucun_evenement'|trans }}</p>
-            {% endfor %}
-        </div>
+
+                </article>
+            </div>
+        {% else %}
+            <p>{{ 'accueil.aucun_evenement'|trans }}</p>
+        {% endfor %}
     </div>
 {% endblock %}
