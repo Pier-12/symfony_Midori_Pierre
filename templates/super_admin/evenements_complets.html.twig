@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'super_admin.evenements_complets.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'super_admin.evenements_complets.titre'|trans }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ 'evenement.titre'|trans }}</th>
+                <th>{{ 'evenement.date'|trans }}</th>
+                <th>{{ 'evenement.lieu'|trans }}</th>
+                <th>{{ 'evenement.places'|trans }}</th>
+                <th>{{ 'evenement.index.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td>{{ evenement.titre }}</td>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ evenement.lieu }}</td>
+                <td>{{ evenement.nombrePlaces }}</td>
+                <td>
+                    {# Mène à la liste détaillée des réservations de cet événement #}
+                    <a href="{{ path('app_super_admin_reservations', {'id': evenement.id}) }}">{{ 'super_admin.voir_reservations'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">{{ 'super_admin.evenements_complets.aucun'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

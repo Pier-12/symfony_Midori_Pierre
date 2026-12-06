@@ -32,6 +32,26 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
         $this->getEntityManager()->persist($user);
         $this->getEntityManager()->flush();
     }
+    /**
+     * Utilisateurs inscrits aujourd'hui, du plus récent au plus ancien.
+     *
+     * @return Utilisateur[]
+     */
+    public function findInscritsAujourdhui(): array
+    {
+        // Bornes de la journée en cours, minuit inclus et minuit du lendemain exclu
+        $debut = new \DateTimeImmutable('today');
+        $fin = $debut->modify('+1 day');
+
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.dateInscription >= :debut')
+            ->andWhere('u.dateInscription < :fin')
+            ->setParameter('debut', $debut)
+            ->setParameter('fin', $fin)
+            ->orderBy('u.dateInscription', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 
 //    /**
 //     * @return Utilisateur[] Returns an array of Utilisateur objects

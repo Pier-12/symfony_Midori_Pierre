@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'super_admin.reservations.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'super_admin.reservations.titre'|trans }} : {{ evenement.titre }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ 'super_admin.reservations.utilisateur'|trans }}</th>
+                <th>{{ 'super_admin.reservations.places'|trans }}</th>
+                <th>{{ 'super_admin.reservations.date'|trans }}</th>
+                <th>{{ 'super_admin.reservations.etat'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation.utilisateur.prenom }} {{ reservation.utilisateur.nom }}</td>
+                <td>{{ reservation.nombrePlaces }}</td>
+                <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                {# Une réservation annulée reste visible mais est signalée comme telle #}
+                <td>{{ reservation.etat ? 'super_admin.reservations.active'|trans : 'super_admin.reservations.annulee'|trans }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">{{ 'super_admin.reservations.aucune'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_super_admin_evenements_complets') }}">{{ 'evenement.retour'|trans }}</a>
+{% endblock %}
