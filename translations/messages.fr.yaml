@@ -99,3 +99,5 @@ inscription:
     mot_de_passe: "Mot de passe"
     conditions: "J'accepte les conditions"
     bouton: "S'inscrire"
+site:
+    titre: "Billetterie"
